@@ -1,0 +1,70 @@
+## Guidelines
+- No UI translation without VN translation. But the opposite is possible.
+- VN translation should be complete
+- If still actives, the authors of the translation should grant permission for their translation to be used
+- Assets aren't provided on this repo, only json files
+
+> [!NOTE]
+> You made a translation and want to make it available but don't know how? Please open an [issue](https://github.com/requinDr/tsukiweb-public/issues)
+
+## How to add a translation
+Here is the general structure of a translation folder:  
+```
+.
+└── static/
+    └── es-saki/
+        ├── game.json
+        ├── lang.json
+        ├── fullscript-kt_es-saki.txt
+        ├── images/
+        │   └── tachi/
+        │       └── osiete.webp
+        └── scenes/
+            ├── s016.txt
+            ├── s017.txt
+            └── ...
+```
+Required for a PR:  
+- `es-saki/`: folder named with the translation id. Sould be prefixed by two letters for the language, a - and then the author.  
+- `game.json`: contains the translation for game related translation (scenes title `arc.nsa` -> `image/word`, credits).  
+- `lang.json`: translation for the web UI. Can also specify the assets to overwrite (more about that at the end of the page).  
+- `fullscript-kt_es-saki.txt`: the source of the translation.
+
+Optional:  
+- `images/`: two times upscaled images (existing assets have been upscaled using [waifu2x](https://github.com/requinDr/tsukiweb-public/wiki/Recreating-the-resources#folders-staticlanguageimages-images_thumb)).  
+
+Not wanted for a PR:  
+- `scenes`: all translated scenes. They are easily obtained by automatically splitting the full script (make sure it's in UTF-8!) using [tools/script-convert](https://github.com/requinDr/tsukiweb-public/tree/main/tools/script-convert).
+
+### Make the translation visible by the app
+Edit `public/static/languages.json` and add something like this:
+```json
+  "es-saki": {
+    "locale": "es-ES",
+    "display-name": "🇪🇸 Español",
+    "dir": "./es-saki",
+    "last-update": "2026-11-16",
+    "fallback": "en"
+  }
+```
+- `locale`: the locale of the translation. [List of locales](https://help.sap.com/docs/SAP_BUSINESSOBJECTS_BUSINESS_INTELLIGENCE_PLATFORM/09382741061c40a989fae01e61d54202/46758c5e6e041014910aba7db0e91070.html)  
+- `display-name`: the language name, in its native language.  
+- `dir`: the name of your translation directory (in latin, non accentuated characters).  
+- `last-update`: cwhen this value changes, the website will refresh the translation json files.  
+- `fallback`: Optional, for latin translation you probably wan't to fallback to a language like english when something is missing, rather than Japanese.
+
+Note: to test a local language you might need to remove the proxy in `vite.config.ts`. Also clear the `languages` key in the browser local storage or open in a private tab.
+
+### What files should be included in your PR
+```
+    └── es-saki/
+        ├── game.json
+        ├── lang.json
+        └── fullscript-kt_es-saki.txt
+    └── languages.json
+```
+You can see that instead of the generated scenes used by the game, we are asking for their source as `fullscript_folder-name.txt`.
+By doing so we are able to update the scenes by ourselves if changes are made on the preprocessing.
+
+> [!NOTE]
+> Usually the only overwritten image is `tachi/osiete.jpg`. Due to the work it requires (masking, upscaling and conversion), you can attach the file in the PR conversation and we will take care of it
