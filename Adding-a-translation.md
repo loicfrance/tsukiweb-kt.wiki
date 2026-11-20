@@ -16,9 +16,9 @@ Here is the general structure of a translation folder:
         ├── images/
         │   ├── bg/
         │   │   └── ima_27a.avif
-        │   ├── tachi/
-        │   │   ├── osiete.avif
-        │   │   └── osiete_b.avif
+        │   └── tachi/
+        │       ├── osiete.avif
+        │       └── osiete_b.avif
         ├── scenes/
         │   ├── s016.txt
         │   ├── s017.txt
@@ -62,9 +62,12 @@ Note: to test a local language you might need to remove the proxy in `vite.confi
 ### What files should be included in your PR
 ```
     └── es-saki/
-        ├── game.json
-        ├── lang.json
-        └── fullscript-kt_es-saki.txt
+    │   ├── sources/
+    │   │   ├── tachi
+    │   │   │   └── osiete.jpg (optionnal)
+    │   │   └── fullscript-kt_es-saki.txt
+    │   ├── game.json
+    │   └── lang.json
     └── languages.json
 ```
 You can see that instead of the generated scenes used by the game, we are asking for their source as `fullscript_folder-name.txt`.
