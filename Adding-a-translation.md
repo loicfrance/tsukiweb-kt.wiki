@@ -35,10 +35,8 @@ Required for a PR:
 - `fullscript-kt_es-saki.txt`: the source of the translation.
 
 Optional:  
-- `images/`: two times upscaled images (existing assets have been upscaled using [waifu2x](https://github.com/requinDr/tsukiweb-public/wiki/Recreating-the-resources#folders-staticlanguageimages-images_thumb)).  
-
-Not wanted for a PR:  
-- `scenes`: all translated scenes. They are easily obtained by automatically splitting the full script (make sure it's in UTF-8!) using [tools/script-convert](https://github.com/requinDr/tsukiweb-public/tree/main/tools/script-convert).
+- `sources/bg`: translated images 
+- `sources/tachi`: translated images 
 
 ### Make the translation visible by the app
 Edit `public/static/languages.json` and add something like this:
@@ -64,7 +62,7 @@ Note: to test a local language you might need to remove the proxy in `vite.confi
     └── es-saki/
     │   ├── sources/
     │   │   ├── tachi
-    │   │   │   └── osiete.jpg (optionnal)
+    │   │   │   └── osiete.jpg (optional)
     │   │   └── fullscript-kt_es-saki.txt
     │   ├── game.json
     │   └── lang.json
