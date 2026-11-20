@@ -46,4 +46,4 @@ public/static
 ```
 Every translation uses a fallback system. The base folder for all translations is the `jp` folder.
 
-More info on adding a new translation can be found [here](../Adding-a-translation).
+More info on adding a new translation can be found [here](./Adding-a-translation).
