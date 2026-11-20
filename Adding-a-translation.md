@@ -13,16 +13,20 @@ Here is the general structure of a translation folder:
 .
 └── static/
     └── es-saki/
-        ├── game.json
-        ├── lang.json
-        ├── fullscript-kt_es-saki.txt
         ├── images/
-        │   └── tachi/
-        │       └── osiete.webp
-        └── scenes/
-            ├── s016.txt
-            ├── s017.txt
-            └── ...
+        │   ├── bg/
+        │   │   └── ima_27a.avif
+        │   ├── tachi/
+        │   │   ├── osiete.avif
+        │   │   └── osiete_b.avif
+        ├── scenes/
+        │   ├── s016.txt
+        │   ├── s017.txt
+        │   └── ...
+        ├── sources/
+        │   └── fullscript-kt_es-saki.txt
+        ├── game.json
+        └── lang.json
 ```
 Required for a PR:  
 - `es-saki/`: folder named with the translation id. Sould be prefixed by two letters for the language, a - and then the author.  
