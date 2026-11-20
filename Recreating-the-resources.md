@@ -9,8 +9,6 @@ Some people might be interested in reproducing every file or knowing what settin
   - For AMD see [this issue](https://github.com/requinDr/tsukiweb-public/issues/116#issuecomment-4563704577)
 - Download and install [FFmpeg 7.0.2+](https://www.ffmpeg.org/download.html)
 - Get the original game
-  - All languages except Japanese are included in this repository. If you plan on playing in Japanese, make sure you have a Japanese copy
-
 
 ## Assets maker
 Expect around 15min total to run everything, depending on your PC.
@@ -48,4 +46,4 @@ public/static
 ```
 Every translation uses a fallback system. The base folder for all translations is the `jp` folder.
 
-More info on adding a new translation can be found [here](https://github.com/requinDr/tsukiweb-public/wiki/Adding-a-translation).
+More info on adding a new translation can be found [here](../Adding-a-translation).
